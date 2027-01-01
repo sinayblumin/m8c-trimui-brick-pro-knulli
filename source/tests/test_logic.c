@@ -33,6 +33,8 @@ static void test_map(void) {
   CHECK(!pro_map_panic_quit(&m, 5000)); CHECK(pro_map_button(&m, PB_L3, true) == PRO_ACT_REDRAW);
   CHECK(!pro_map_panic_quit(&m, 6000) && !pro_map_panic_quit(&m, 7999) && pro_map_panic_quit(&m, 8000));
   press(&m, 317, false); press(&m, 318, false); CHECK(!pro_map_panic_quit(&m, 9999));
+  m.down[PB_MENU] = true; CHECK(!pro_map_panic_quit(&m, 10000)); m.down[PB_START] = true; CHECK(pro_map_panic_quit(&m, 10001)); // seen by a re-read, not an event
+  m.down[PB_MENU] = m.down[PB_START] = false;
   m.hat_y = -1; m.hat_x = 1; CHECK(pro_map_keys(&m) == (M8K_UP | M8K_RIGHT)); m.hat_x = m.hat_y = 0;
   // sticks, signed and unsigned ranges, hysteresis, dominant axis
   for (int r = 0; r < 2; r++) {
