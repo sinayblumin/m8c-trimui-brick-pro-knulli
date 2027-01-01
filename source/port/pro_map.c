@@ -120,6 +120,7 @@ uint8_t pro_map_keys(const pro_map *m) {
 }
 
 bool pro_map_panic_quit(pro_map *m, uint64_t now) {
+  if (m->down[PB_MENU] && m->down[PB_START]) return true; // even if an event was missed
   if (!m->down[PB_L3] || !m->down[PB_R3]) { m->panic_since = 0; return false; }
   if (m->panic_since == 0) m->panic_since = now ? now : 1;
   return now - m->panic_since >= 2000;

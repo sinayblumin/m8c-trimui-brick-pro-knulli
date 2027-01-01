@@ -34,7 +34,7 @@ uint16_t pro_map_parse(const char *text, bool *ok);
 unsigned pro_map_button(pro_map *m, int button, bool pressed); // returns PRO_ACT_* fired
 void pro_map_axis(pro_map *m, int stick, int axis, int value);
 uint8_t pro_map_keys(const pro_map *m);
-bool pro_map_panic_quit(pro_map *m, uint64_t now_ms);  // L3+R3 held for 2 s
+bool pro_map_panic_quit(pro_map *m, uint64_t now_ms);  // Menu+Start, or L3+R3 held for 2 s
 // Shift must reach the M8 before the key it modifies and leave after it.
 uint8_t pro_map_stage(uint8_t sent, uint8_t want);
 #endif
